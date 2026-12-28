@@ -58,16 +58,16 @@ export const RaptorSwipeGame: React.FC<RaptorSwipeGameProps> = ({
   const targetFamily = currentRound ? RAPTOR_BY_ID[currentRound.targetFamilyId] : null;
   const actualCardFamily = currentCard ? RAPTOR_BY_ID[currentCard.familyId] : null;
 
-  const triggerRoundModal = useCallback(() => {
+  const triggerRoundModal = useCallback((durationMs: number) => {
     setShowFamilyModal(true);
     if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
     modalTimerRef.current = window.setTimeout(() => {
       setShowFamilyModal(false);
-    }, 1500);
+    }, durationMs);
   }, []);
 
   useEffect(() => {
-    triggerRoundModal();
+    triggerRoundModal(roundIdx === 0 ? 2000 : 1500);
     return () => {
       if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
       if (whoopsTimerRef.current !== null) window.clearTimeout(whoopsTimerRef.current);
@@ -352,8 +352,13 @@ export const RaptorSwipeGame: React.FC<RaptorSwipeGameProps> = ({
       <TimedModal
         visible={showFamilyModal}
         title={targetFamily.name}
-        subtitle={`Round ${roundIdx + 1} of ${SWIPE_ROUNDS_COUNT}`}
+        subtitle={
+          roundIdx === 0
+            ? 'Swipe right for Yes, left for Nope.'
+            : `Round ${roundIdx + 1} of ${SWIPE_ROUNDS_COUNT}`
+        }
         tone="neutral"
+        testId={roundIdx === 0 ? 'game-intro-modal' : undefined}
         onDismiss={() => {
           if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
           setShowFamilyModal(false);

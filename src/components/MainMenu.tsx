@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import { CORVIDS, SHEET_BY_CATEGORY } from '../data/corvids';
 import { GARDEN_BIRDS, GARDEN_SHEET_SETS } from '../data/gardenBirds';
 import { RAPTOR_FAMILIES, RAPTOR_SHEET_BY_CATEGORY } from '../data/raptors';
@@ -9,6 +9,7 @@ interface MainMenuProps {
   onSelectCorvids: () => void;
   onSelectRaptors: () => void;
   onSelectGarden: () => void;
+  onSelectIdentifier: () => void;
   learntCount: number;
   raptorLearntCount: number;
   gardenLearntCount: number;
@@ -18,9 +19,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
   onSelectCorvids,
   onSelectRaptors,
   onSelectGarden,
-  learntCount,
-  raptorLearntCount,
-  gardenLearntCount,
+  onSelectIdentifier,
 }) => {
   const heroBird = CORVIDS[4]; // Jay
   const crowBird = CORVIDS[0]; // Carrion Crow
@@ -102,9 +101,6 @@ export const MainMenu: React.FC<MainMenuProps> = ({
               <p className="mt-0.5 text-sm font-medium text-[#4b524b]">
                 Get to know your feathered friends.
               </p>
-              <p className="mt-2 text-xs font-medium text-[#6b5a3c] tabular-nums">
-                24 species · 5 games{gardenLearntCount > 0 ? ` · ${gardenLearntCount}/24 learnt` : ''}
-              </p>
             </div>
 
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#12363e] text-[#f6eedb] transition-transform duration-200 group-hover:translate-x-0.5">
@@ -148,9 +144,6 @@ export const MainMenu: React.FC<MainMenuProps> = ({
               </h2>
               <p className="mt-0.5 text-sm font-medium text-[#4b524b]">
                 Take a Corvid Test.
-              </p>
-              <p className="mt-2 text-xs font-medium text-[#6b5a3c] tabular-nums">
-                8 species · 6 games{learntCount > 0 ? ` · ${learntCount}/8 learnt` : ''}
               </p>
             </div>
 
@@ -197,12 +190,40 @@ export const MainMenu: React.FC<MainMenuProps> = ({
               <p className="mt-0.5 text-sm font-medium text-[#4b524b]">
                 Learn your birds of prey
               </p>
-              <p className="mt-2 text-xs font-medium text-[#6b5a3c] tabular-nums">
-                8 families · 16 species · 5 games{raptorLearntCount > 0 ? ` · ${raptorLearntCount}/8 learnt` : ''}
-              </p>
             </div>
 
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#12363e] text-[#f6eedb] transition-transform duration-200 group-hover:translate-x-0.5">
+              <ChevronRight className="h-5 w-5" />
+            </span>
+          </div>
+        </button>
+
+        {/* Utility Tool: Help me identify this bird (Distinct Woodland Green Theme) */}
+        <button
+          type="button"
+          onClick={onSelectIdentifier}
+          data-testid="menu-identifier"
+          aria-label="Help me identify this bird — Describe what you saw & narrow it down"
+          className="group relative mt-1 w-full rotate-[1.2deg] rounded-2xl border-2 border-[#6fae88] bg-gradient-to-br from-[#235d40] via-[#1d5037] to-[#163f2b] p-2.5 text-left shadow-[0_12px_28px_rgba(4,20,14,0.45)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7fd3a5]"
+        >
+          <div className="flex items-center gap-4 rounded-xl border border-[#84bf9a]/45 p-3.5">
+            <span
+              className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-xl border border-[#a5d6b6]/50 bg-[#f1f7f2] text-[#1d5037] shadow-inner"
+              aria-hidden="true"
+            >
+              <Search className="h-7 w-7" strokeWidth={2.4} />
+            </span>
+
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-xl font-bold leading-tight text-[#f6faf7]">
+                Help me identify this bird
+              </h2>
+              <p className="mt-0.5 text-sm font-medium text-[#cfe6d6]">
+                Describe what you saw &amp; narrow it down
+              </p>
+            </div>
+
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f1f7f2] text-[#1d5037] transition-transform duration-200 group-hover:translate-x-0.5">
               <ChevronRight className="h-5 w-5" />
             </span>
           </div>

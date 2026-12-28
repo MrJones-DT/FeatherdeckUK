@@ -11,7 +11,7 @@ import {
 } from '../game/rules';
 import { playComplete, playCorrect, playWrong } from '../utils/sound';
 import { BirdCard } from './BirdCard';
-import { TimedModal } from './GameModals';
+import { IntroRulesModal, TimedModal } from './GameModals';
 
 interface WingspanGameProps {
   onComplete: (summary: GameSummary) => void;
@@ -241,6 +241,10 @@ export const WingspanGame: React.FC<WingspanGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+      />
+      <IntroRulesModal
+        title="Wingspan"
+        rule="Tap the wingspan card for the named bird."
       />
     </section>
   );

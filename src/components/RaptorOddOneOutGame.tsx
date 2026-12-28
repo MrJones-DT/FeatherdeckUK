@@ -101,15 +101,20 @@ export const RaptorOddOneOutGame: React.FC<RaptorOddOneOutGameProps> = ({
       visible: true,
       title: mode === 'lookalike' ? `Not a ${singular}` : singular.toUpperCase(),
       subtitle:
-        mode === 'lookalike'
-          ? `Round ${roundIdx + 1} of ${ODD_ROUNDS_COUNT} · Spot the outsider`
-          : `Round ${roundIdx + 1} of ${ODD_ROUNDS_COUNT} · 4 different angles`,
+        roundIdx === 0
+          ? 'Tap the 1 card that doesn’t match.'
+          : mode === 'lookalike'
+            ? `Round ${roundIdx + 1} of ${ODD_ROUNDS_COUNT} · Spot the outsider`
+            : `Round ${roundIdx + 1} of ${ODD_ROUNDS_COUNT} · 4 different angles`,
       tone: 'neutral',
     });
     clearTimer();
-    timerRef.current = window.setTimeout(() => {
-      setModal((m) => ({ ...m, visible: false }));
-    }, 1500);
+    timerRef.current = window.setTimeout(
+      () => {
+        setModal((m) => ({ ...m, visible: false }));
+      },
+      roundIdx === 0 ? 2000 : 1500,
+    );
     return clearTimer;
   }, [currentRound, mode, roundIdx, targetFamily]);
 
@@ -415,6 +420,7 @@ export const RaptorOddOneOutGame: React.FC<RaptorOddOneOutGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+        testId={roundIdx === 0 && modal.tone === 'neutral' ? 'game-intro-modal' : undefined}
         onDismiss={() => {
           if (modal.tone === 'neutral') {
             clearTimer();

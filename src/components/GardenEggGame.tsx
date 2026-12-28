@@ -11,7 +11,7 @@ import {
   type GardenEggRound,
 } from '../game/rules';
 import { playComplete, playCorrect, playWrong } from '../utils/sound';
-import { TimedModal } from './GameModals';
+import { IntroRulesModal, TimedModal } from './GameModals';
 import { GardenCard } from './GardenCard';
 
 interface GardenEggGameProps {
@@ -223,6 +223,10 @@ export const GardenEggGame: React.FC<GardenEggGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+      />
+      <IntroRulesModal
+        title="Guess the Egg"
+        rule="Tap the bird that laid this egg."
       />
     </section>
   );

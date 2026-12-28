@@ -1,13 +1,8 @@
 import React from 'react';
 import {
   ArrowLeft,
-  ArrowLeftRight,
-  BookOpen,
   Check,
   ChevronRight,
-  Feather,
-  LayoutGrid,
-  MessageSquareWarning,
 } from 'lucide-react';
 import { RAPTOR_FAMILIES } from '../data/raptors';
 import { getSpeciesForFamily, RAPTOR_SPECIES_BY_ID } from '../data/raptorSpecies';
@@ -60,7 +55,7 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
         </p>
       </div>
 
-      {/* Activities & Games 1–5 */}
+      {/* Learning activity & Games */}
       <div className="flex flex-col gap-3">
         <button
           type="button"
@@ -70,22 +65,24 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <RaptorSpriteThumb family={eagle} category="body" className="h-12 w-12" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium tabular-nums">
-                  Game 01 · {learntIds.length}/{RAPTOR_FAMILIES.length} learnt
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Learn the Families
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                Body, head, feet, silhouette, flight &amp; facts
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
         </button>
+
+        <div
+          className="my-1.5 flex items-center gap-3 px-2"
+          data-testid="menu-games-divider"
+        >
+          <span className="h-px flex-1 bg-[#d9caa8]/60" />
+          <span className="text-xs font-medium tracking-[0.14em] text-[#efe3c8]/90">
+            games
+          </span>
+          <span className="h-px flex-1 bg-[#d9caa8]/60" />
+        </div>
 
         <button
           type="button"
@@ -95,18 +92,9 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <RaptorSpriteThumb family={peregrine} category="flightColour" className="h-12 w-12" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 02 · Family Edition
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Swipe, Right?
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                5 rounds · Nope left, Yes right
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
@@ -121,18 +109,9 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <RaptorSpriteThumb family={barnOwl} category="silhouette" className="h-12 w-12" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <Feather className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 03 · 16 silhouettes
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Spot Raptors in Flight
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                Name family then bird · Tap for colour clue
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
@@ -147,18 +126,9 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <RaptorSpeciesThumb species={kestrel} category="hunting" className="w-11 aspect-[8/9]" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 04 · 15 rounds · 2 modes
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Odd One Out
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                Family Mode &amp; Lookalike Mode · 2–4 cards
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
@@ -173,18 +143,9 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <RaptorSpeciesThumb species={redKite} category="perch" className="w-11 aspect-[8/9]" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <MessageSquareWarning className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 05 · 15 rounds
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Find the Fib
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                2 true facts &amp; 1 raptor fib · 10 / 5 / 2 pts
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>

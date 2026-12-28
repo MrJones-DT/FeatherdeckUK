@@ -52,7 +52,7 @@ export const GardenSwipeGame: React.FC<GardenSwipeGameProps> = ({
     : null;
 
   useEffect(() => {
-    hintTimerRef.current = window.setTimeout(() => setShowHint(false), 1500);
+    hintTimerRef.current = window.setTimeout(() => setShowHint(false), 2000);
     return () => {
       if (hintTimerRef.current !== null) window.clearTimeout(hintTimerRef.current);
       if (whoopsTimerRef.current !== null) window.clearTimeout(whoopsTimerRef.current);
@@ -308,9 +308,10 @@ export const GardenSwipeGame: React.FC<GardenSwipeGameProps> = ({
 
       <TimedModal
         visible={showHint}
-        title="24 Random Birds"
-        subtitle="Swipe right for Yes · left for Nope"
+        title="Swipe, Right?"
+        subtitle="Swipe right for Yes, left for Nope."
         tone="neutral"
+        testId="game-intro-modal"
         onDismiss={() => {
           if (hintTimerRef.current !== null) window.clearTimeout(hintTimerRef.current);
           setShowHint(false);

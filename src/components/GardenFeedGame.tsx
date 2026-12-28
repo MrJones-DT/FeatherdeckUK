@@ -9,6 +9,7 @@ import {
   type GardenFeedRound,
 } from '../game/rules';
 import { playCardFlip, playComplete, playCorrect, playWrong } from '../utils/sound';
+import { IntroRulesModal } from './GameModals';
 import { GardenCard } from './GardenCard';
 
 interface GardenFeedGameProps {
@@ -237,6 +238,10 @@ export const GardenFeedGame: React.FC<GardenFeedGameProps> = ({
           </p>
         )}
       </div>
+      <IntroRulesModal
+        title="Feed me"
+        rule="Tap the right food plate to feed the bird."
+      />
     </section>
   );
 };

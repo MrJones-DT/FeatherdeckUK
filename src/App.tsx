@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { BirdIdentifierPage } from './components/BirdIdentifierPage';
 import { CloudBackground } from './components/CloudBackground';
 import { CorvidMenu, type GameMode } from './components/CorvidMenu';
 import { FindTheFibGame } from './components/FindTheFibGame';
@@ -46,6 +47,7 @@ type Screen =
   | 'garden-fib'
   | 'garden-eggs'
   | 'generator'
+  | 'identifier'
   | GameMode
   | 'results';
 
@@ -104,6 +106,7 @@ function readInitialScreen(): Screen {
       auto === 'garden-fib' ||
       auto === 'garden-eggs' ||
       auto === 'generator' ||
+      auto === 'identifier' ||
       auto === 'learn' ||
       auto === 'heads' ||
       auto === 'wingspan' ||
@@ -363,9 +366,19 @@ export function App() {
             onSelectCorvids={() => setScreen('corvids')}
             onSelectRaptors={() => setScreen('raptors')}
             onSelectGarden={() => setScreen('garden')}
+            onSelectIdentifier={() => setScreen('identifier')}
             learntCount={learntIds.length}
             raptorLearntCount={raptorLearntIds.length}
             gardenLearntCount={gardenLearntIds.length}
+          />
+        )}
+
+        {screen === 'identifier' && (
+          <BirdIdentifierPage
+            onMainMenu={() => setScreen('main')}
+            onOpenGardenLearn={handleStartGardenLearn}
+            onOpenRaptorLearn={handleStartRaptorLearn}
+            onOpenCorvidLearn={() => handleStartGame('learn')}
           />
         )}
 

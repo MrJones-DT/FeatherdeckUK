@@ -45,16 +45,16 @@ export const SwipeGame: React.FC<SwipeGameProps> = ({ onComplete, onExit }) => {
   const currentCard = currentRound?.cards[cardIdx];
   const targetBird = currentRound ? BIRD_BY_ID[currentRound.targetBirdId] : null;
 
-  const triggerRoundModal = useCallback(() => {
+  const triggerRoundModal = useCallback((durationMs: number) => {
     setShowBirdModal(true);
     if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
     modalTimerRef.current = window.setTimeout(() => {
       setShowBirdModal(false);
-    }, 1500);
+    }, durationMs);
   }, []);
 
   useEffect(() => {
-    triggerRoundModal();
+    triggerRoundModal(roundIdx === 0 ? 2000 : 1500);
     return () => {
       if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
       if (whoopsTimerRef.current !== null) window.clearTimeout(whoopsTimerRef.current);
@@ -309,8 +309,13 @@ export const SwipeGame: React.FC<SwipeGameProps> = ({ onComplete, onExit }) => {
       <TimedModal
         visible={showBirdModal}
         title={targetBird.name}
-        subtitle={`Round ${roundIdx + 1} of ${SWIPE_ROUNDS_COUNT}`}
+        subtitle={
+          roundIdx === 0
+            ? 'Swipe right for Yes, left for Nope.'
+            : `Round ${roundIdx + 1} of ${SWIPE_ROUNDS_COUNT}`
+        }
         tone="neutral"
+        testId={roundIdx === 0 ? 'game-intro-modal' : undefined}
         onDismiss={() => {
           if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
           setShowBirdModal(false);

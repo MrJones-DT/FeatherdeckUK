@@ -52,7 +52,7 @@ export const GardenLearnGame: React.FC<GardenLearnGameProps> = ({
     setDragX(0);
     setShowSwipeHint(true);
     clearHintTimer();
-    hintTimerRef.current = window.setTimeout(() => setShowSwipeHint(false), 1800);
+    hintTimerRef.current = window.setTimeout(() => setShowSwipeHint(false), 2000);
   };
 
   const handleNext = useCallback(() => {

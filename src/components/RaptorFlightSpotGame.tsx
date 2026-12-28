@@ -14,7 +14,7 @@ import {
   type RaptorFlightSpotRound,
 } from '../game/rules';
 import { playCardFlip, playComplete, playCorrect, playWrong } from '../utils/sound';
-import { TimedModal } from './GameModals';
+import { IntroRulesModal, TimedModal } from './GameModals';
 import { RaptorFlightSilhouette } from './RaptorFlightSilhouette';
 import { RaptorSpeciesCard } from './RaptorSpeciesCard';
 
@@ -464,6 +464,10 @@ export const RaptorFlightSpotGame: React.FC<RaptorFlightSpotGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+      />
+      <IntroRulesModal
+        title="Spot Raptors in Flight"
+        rule="Pick the family, then the bird. Tap the card for a colour clue."
       />
     </section>
   );

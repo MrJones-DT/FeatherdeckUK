@@ -12,7 +12,7 @@ import {
 } from '../game/rules';
 import { playComplete, playCorrect, playWrong } from '../utils/sound';
 import { BirdCard } from './BirdCard';
-import { TimedModal } from './GameModals';
+import { IntroRulesModal, TimedModal } from './GameModals';
 
 interface HeadsGameProps {
   onComplete: (summary: GameSummary) => void;
@@ -237,6 +237,10 @@ export const HeadsGame: React.FC<HeadsGameProps> = ({ onComplete, onExit }) => {
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+      />
+      <IntroRulesModal
+        title="Heads, not tails"
+        rule="Tap the bird whose head is shown."
       />
     </section>
   );

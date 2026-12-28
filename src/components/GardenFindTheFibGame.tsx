@@ -11,7 +11,7 @@ import {
   type GardenFibRound,
 } from '../game/rules';
 import { playComplete, playCorrect, playWrong } from '../utils/sound';
-import { TimedModal } from './GameModals';
+import { IntroRulesModal, TimedModal } from './GameModals';
 import { GardenCard } from './GardenCard';
 
 interface GardenFindTheFibGameProps {
@@ -212,6 +212,10 @@ export const GardenFindTheFibGame: React.FC<GardenFindTheFibGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+      />
+      <IntroRulesModal
+        title="Find the Fib"
+        rule="Tap the 1 false fact about the bird."
       />
     </section>
   );

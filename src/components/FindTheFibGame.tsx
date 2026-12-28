@@ -12,7 +12,7 @@ import {
 } from '../game/rules';
 import { playComplete, playCorrect, playWrong } from '../utils/sound';
 import { BirdCard } from './BirdCard';
-import { TimedModal } from './GameModals';
+import { IntroRulesModal, TimedModal } from './GameModals';
 
 interface FindTheFibGameProps {
   onComplete: (summary: GameSummary) => void;
@@ -234,6 +234,10 @@ export const FindTheFibGame: React.FC<FindTheFibGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+      />
+      <IntroRulesModal
+        title="Find the fib"
+        rule="Tap the 1 false fact about the bird."
       />
     </section>
   );

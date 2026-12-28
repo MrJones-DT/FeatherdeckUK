@@ -118,44 +118,42 @@ export const CorvidMenu: React.FC<CorvidMenuProps> = ({
 
       <div className="flex flex-col gap-3 pb-4">
         {GAME_ITEMS.map((item) => {
-          const Icon = item.icon;
           const previewBird = CORVIDS[item.birdIndex];
-          const extra =
-            item.mode === 'learn'
-              ? `${learntIds.length}/${CORVIDS.length} learnt`
-              : null;
 
           return (
-            <button
-              key={item.mode}
-              type="button"
-              onClick={() => onSelectGame(item.mode)}
-              className={`parchment-card group w-full rounded-2xl p-2 text-left transition-transform duration-200 hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a03b] ${item.tilt}`}
-            >
-              <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
-                <BirdSpriteThumb
-                  bird={previewBird}
-                  category={item.category}
-                  className="h-12 w-12"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                    <Icon className="h-3.5 w-3.5 shrink-0" />
-                    <span className="text-xs font-medium tabular-nums">
-                      Game {item.roman}
-                      {extra ? ` · ${extra}` : ''}
-                    </span>
+            <React.Fragment key={item.mode}>
+              <button
+                type="button"
+                onClick={() => onSelectGame(item.mode)}
+                className={`parchment-card group w-full rounded-2xl p-2 text-left transition-transform duration-200 hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a03b] ${item.tilt}`}
+              >
+                <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
+                  <BirdSpriteThumb
+                    bird={previewBird}
+                    category={item.category}
+                    className="h-12 w-12"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
+                      {item.title}
+                    </h2>
                   </div>
-                  <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
-                    {item.title}
-                  </h2>
-                  <p className="text-xs font-medium text-[#4b524b]">
-                    {item.subtitle}
-                  </p>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
                 </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
-              </div>
-            </button>
+              </button>
+              {item.mode === 'learn' && (
+                <div
+                  className="my-1.5 flex items-center gap-3 px-2"
+                  data-testid="menu-games-divider"
+                >
+                  <span className="h-px flex-1 bg-[#d9caa8]/60" />
+                  <span className="text-xs font-medium tracking-[0.14em] text-[#efe3c8]/90">
+                    games
+                  </span>
+                  <span className="h-px flex-1 bg-[#d9caa8]/60" />
+                </div>
+              )}
+            </React.Fragment>
           );
         })}
       </div>

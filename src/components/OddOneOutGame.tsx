@@ -56,13 +56,19 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
     setModal({
       visible: true,
       title: targetBird.name,
-      subtitle: `Round ${roundIdx + 1} of ${ODD_ROUNDS_COUNT}`,
+      subtitle:
+        roundIdx === 0
+          ? 'Tap the 1 card that doesn’t match.'
+          : `Round ${roundIdx + 1} of ${ODD_ROUNDS_COUNT}`,
       tone: 'neutral',
     });
     clearTimer();
-    timerRef.current = window.setTimeout(() => {
-      setModal((m) => ({ ...m, visible: false }));
-    }, 1500);
+    timerRef.current = window.setTimeout(
+      () => {
+        setModal((m) => ({ ...m, visible: false }));
+      },
+      roundIdx === 0 ? 2000 : 1500,
+    );
     return clearTimer;
   }, [roundIdx, targetBird]);
 
@@ -247,6 +253,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+        testId={roundIdx === 0 && modal.tone === 'neutral' ? 'game-intro-modal' : undefined}
         onDismiss={() => {
           if (modal.tone === 'neutral') {
             clearTimer();

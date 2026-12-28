@@ -11,7 +11,7 @@ import {
   type RaptorFibRound,
 } from '../game/rules';
 import { playComplete, playCorrect, playWrong } from '../utils/sound';
-import { TimedModal } from './GameModals';
+import { IntroRulesModal, TimedModal } from './GameModals';
 import { RaptorSpeciesCard } from './RaptorSpeciesCard';
 
 interface RaptorFindTheFibGameProps {
@@ -242,6 +242,10 @@ export const RaptorFindTheFibGame: React.FC<RaptorFindTheFibGameProps> = ({
         title={modal.title}
         subtitle={modal.subtitle}
         tone={modal.tone}
+      />
+      <IntroRulesModal
+        title="Find the Fib"
+        rule="Tap the 1 false fact about the raptor."
       />
     </section>
   );

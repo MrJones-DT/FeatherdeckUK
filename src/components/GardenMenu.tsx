@@ -1,13 +1,8 @@
 import React from 'react';
 import {
   ArrowLeft,
-  ArrowLeftRight,
-  BookOpen,
   Check,
   ChevronRight,
-  Egg,
-  MessageSquareWarning,
-  Utensils,
 } from 'lucide-react';
 import { GARDEN_BIRDS } from '../data/gardenBirds';
 import { GardenSpriteThumb } from './GardenCard';
@@ -56,7 +51,7 @@ export const GardenMenu: React.FC<GardenMenuProps> = ({
         </p>
       </div>
 
-      {/* Games 1–5 */}
+      {/* Learning activity & Games */}
       <div className="flex flex-col gap-3">
         <button
           type="button"
@@ -67,22 +62,24 @@ export const GardenMenu: React.FC<GardenMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <GardenSpriteThumb bird={robin} category="body" className="w-11 aspect-[8/9]" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium tabular-nums">
-                  Game 01 · {learntIds.length}/{GARDEN_BIRDS.length} learnt
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Learn the Birds
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                Body, sexes, food &amp; beak, egg &amp; cool facts
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
         </button>
+
+        <div
+          className="my-1.5 flex items-center gap-3 px-2"
+          data-testid="menu-games-divider"
+        >
+          <span className="h-px flex-1 bg-[#d9caa8]/60" />
+          <span className="text-xs font-medium tracking-[0.14em] text-[#efe3c8]/90">
+            games
+          </span>
+          <span className="h-px flex-1 bg-[#d9caa8]/60" />
+        </div>
 
         <button
           type="button"
@@ -93,18 +90,9 @@ export const GardenMenu: React.FC<GardenMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <GardenSpriteThumb bird={bullfinch} category="body" className="w-11 aspect-[8/9]" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 02 · Body cards only
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Swipe, Right?
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                24 random birds · 1 card each · Nope left, Yes right
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
@@ -119,18 +107,9 @@ export const GardenMenu: React.FC<GardenMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <GardenSpriteThumb bird={nuthatch} category="food" className="w-11 aspect-[8/9]" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <Utensils className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 03 · 12 rounds
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Feed me
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                Match each bird to the right food plate &amp; beak
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
@@ -145,18 +124,9 @@ export const GardenMenu: React.FC<GardenMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <GardenSpriteThumb bird={goldfinch} category="body" className="w-11 aspect-[8/9]" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <MessageSquareWarning className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 04 · 12 rounds
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Find the Fib
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                2 true facts &amp; 1 garden fib (no eggs)
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
@@ -171,18 +141,9 @@ export const GardenMenu: React.FC<GardenMenuProps> = ({
           <div className="flex items-center gap-3 rounded-xl border border-[#b59f75]/80 px-3 py-2.5">
             <GardenSpriteThumb bird={songThrush} category="egg" className="w-11 aspect-[8/9]" />
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 text-[#6b5a3c]">
-                <Egg className="h-3.5 w-3.5 shrink-0" />
-                <span className="text-xs font-medium">
-                  Game 05 · 12 egg cards
-                </span>
-              </div>
-              <h2 className="mt-0.5 font-display text-lg font-bold leading-tight text-[#1e2420]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[#1e2420]">
                 Guess the Egg
               </h2>
-              <p className="text-xs font-medium text-[#4b524b]">
-                3 choices per egg · Scale shown vs chicken egg
-              </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
