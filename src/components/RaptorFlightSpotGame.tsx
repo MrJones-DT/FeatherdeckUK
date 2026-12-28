@@ -84,13 +84,13 @@ export const RaptorFlightSpotGame: React.FC<RaptorFlightSpotGameProps> = ({
   const handleToggleClueCard = useCallback(() => {
     if (roundComplete || modal.visible) return;
     playCardFlip();
-    if (!usedClue) {
+    if (stage === 'family' && !usedClue) {
       setUsedClue(true);
       setShowingColour(true);
     } else {
       setShowingColour((prev) => !prev);
     }
-  }, [modal.visible, roundComplete, usedClue]);
+  }, [modal.visible, roundComplete, stage, usedClue]);
 
   const finishRound = useCallback(
     (finalScore: number, hadMistake: boolean, finalIncorrect: number, finalPractise: string[]) => {
@@ -199,6 +199,7 @@ export const RaptorFlightSpotGame: React.FC<RaptorFlightSpotGameProps> = ({
       clearTimer();
       timerRef.current = window.setTimeout(() => {
         setModal((m) => ({ ...m, visible: false }));
+        setShowingColour(true);
         setStage('species');
       }, 900);
     }
@@ -300,9 +301,13 @@ export const RaptorFlightSpotGame: React.FC<RaptorFlightSpotGameProps> = ({
           data-showing-colour={showingColour ? 'true' : 'false'}
           data-clue-used={usedClue ? 'true' : 'false'}
           aria-label={
-            showingColour
-              ? 'Showing coloured flight clue. Tap to switch back to silhouette.'
-              : 'Tap card to bring coloured flight clue to the top (reduces score).'
+            stage === 'species'
+              ? showingColour
+                ? 'Showing coloured flight photo. Tap to peek at the silhouette.'
+                : 'Showing silhouette. Tap to return to the coloured flight photo.'
+              : showingColour
+                ? 'Showing coloured flight clue. Tap to switch back to silhouette.'
+                : 'Tap card to bring coloured flight clue to the top (reduces score).'
           }
           className="relative flex h-[288px] w-[224px] cursor-pointer items-center justify-center rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a03b] disabled:cursor-default"
         >
@@ -322,7 +327,7 @@ export const RaptorFlightSpotGame: React.FC<RaptorFlightSpotGameProps> = ({
               category="flight"
               size="md"
               tilt={0}
-              headerText="Colour Clue"
+              headerText={stage === 'species' || roundComplete ? targetFamily.name : 'Colour Clue'}
               footerText={roundComplete ? targetSpecies.name : 'In Flight'}
             />
           </div>
@@ -375,16 +380,24 @@ export const RaptorFlightSpotGame: React.FC<RaptorFlightSpotGameProps> = ({
 
         <p
           className={`mt-5 flex items-center gap-1.5 text-center text-xs font-medium ${
-            usedClue ? 'text-[#f2c66d]' : 'text-[#c4e0e4]'
+            usedClue ? 'text-[#f2c66d]' : stage === 'species' ? 'text-[#9ae2bc]' : 'text-[#c4e0e4]'
           }`}
           data-testid="flight-clue-status"
         >
           <Sparkles className="h-3.5 w-3.5 shrink-0" />
-          {usedClue
+          {stage === 'species'
             ? showingColour
-              ? 'Colour clue shown (score reduced) · Tap to view silhouette'
-              : 'Colour clue used · Tap to show colours again'
-            : 'Tap card for colour clue (reduces score)'}
+              ? usedClue
+                ? 'Colour clue used (score reduced) · Tap to view silhouette'
+                : 'Colour photo revealed · Tap to view silhouette'
+              : usedClue
+                ? 'Colour clue used · Tap to show colours again'
+                : 'Silhouette shown · Tap to show colour photo'
+            : usedClue
+              ? showingColour
+                ? 'Colour clue shown (score reduced) · Tap to view silhouette'
+                : 'Colour clue used · Tap to show colours again'
+              : 'Tap card for colour clue (reduces score)'}
         </p>
       </div>
 

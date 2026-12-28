@@ -20,6 +20,7 @@ import { RaptorGeneratorPage } from './components/RaptorGeneratorPage';
 import { RaptorLearnGame } from './components/RaptorLearnGame';
 import { RaptorMenu } from './components/RaptorMenu';
 import { RaptorOddOneOutGame } from './components/RaptorOddOneOutGame';
+import { RaptorSilhouetteGuide } from './components/RaptorSilhouetteGuide';
 import { RaptorSwipeGame } from './components/RaptorSwipeGame';
 import { ResultsScreen } from './components/ResultsScreen';
 import { SwipeGame } from './components/SwipeGame';
@@ -40,6 +41,7 @@ type Screen =
   | 'raptor-flight'
   | 'raptor-odd'
   | 'raptor-fib'
+  | 'raptor-silhouettes'
   | 'garden'
   | 'garden-learn'
   | 'garden-swipe'
@@ -99,6 +101,7 @@ function readInitialScreen(): Screen {
       auto === 'raptor-flight' ||
       auto === 'raptor-odd' ||
       auto === 'raptor-fib' ||
+      auto === 'raptor-silhouettes' ||
       auto === 'garden' ||
       auto === 'garden-learn' ||
       auto === 'garden-swipe' ||
@@ -398,6 +401,7 @@ export function App() {
             onStartFlightSpot={handleStartRaptorFlightSpot}
             onStartOdd={handleStartRaptorOdd}
             onStartFib={handleStartRaptorFib}
+            onStartSilhouettes={() => setScreen('raptor-silhouettes')}
             onMainMenu={() => setScreen('main')}
             onOpenAssetManager={() => setScreen('generator')}
           />
@@ -450,6 +454,13 @@ export function App() {
             key={`raptor-fib-${gameKey}`}
             onComplete={handleGameComplete}
             onExit={() => setScreen('raptors')}
+          />
+        )}
+
+        {screen === 'raptor-silhouettes' && (
+          <RaptorSilhouetteGuide
+            onRaptorMenu={() => setScreen('raptors')}
+            onOpenFamilyLearn={handleStartRaptorLearn}
           />
         )}
 

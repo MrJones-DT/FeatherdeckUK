@@ -16,6 +16,7 @@ interface RaptorMenuProps {
   onStartFlightSpot: () => void;
   onStartOdd: () => void;
   onStartFib: () => void;
+  onStartSilhouettes: () => void;
   onMainMenu: () => void;
   onOpenAssetManager?: () => void;
 }
@@ -27,6 +28,7 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
   onStartFlightSpot,
   onStartOdd,
   onStartFib,
+  onStartSilhouettes,
   onMainMenu,
   onOpenAssetManager,
 }) => {
@@ -148,6 +150,36 @@ export const RaptorMenu: React.FC<RaptorMenuProps> = ({
               </h2>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
+          </div>
+        </button>
+
+        <div
+          className="my-1.5 px-2"
+          data-testid="menu-silhouettes-divider"
+          aria-hidden="true"
+        >
+          <span className="block h-px w-full bg-[#d9caa8]/60" />
+        </div>
+
+        <button
+          type="button"
+          onClick={onStartSilhouettes}
+          data-testid="menu-raptor-silhouettes"
+          aria-label="I can see a raptor. Show me the silhouettes"
+          className="group w-full rotate-[1.1deg] rounded-2xl border-2 border-[#6fae88] bg-gradient-to-br from-[#235d40] via-[#1d5037] to-[#163f2b] p-2 text-left shadow-[0_12px_28px_rgba(4,20,14,0.45)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7fd3a5]"
+        >
+          <div className="flex items-center gap-3 rounded-xl border border-[#84bf9a]/45 px-3 py-2.5">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#a5d6b6]/50 bg-[#f1f7f2] p-0.5 shadow-inner">
+              <RaptorSpriteThumb family={RAPTOR_FAMILIES[4]} category="silhouette" className="h-full w-full border-0" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-base font-bold leading-snug text-[#f6faf7]">
+                I can see a raptor. Show me the silhouettes
+              </h2>
+            </div>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1f7f2] text-[#1d5037] transition-transform duration-200 group-hover:translate-x-0.5">
+              <ChevronRight className="h-4 w-4" />
+            </span>
           </div>
         </button>
       </div>
