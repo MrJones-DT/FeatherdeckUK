@@ -69,7 +69,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           onClick={onSelectGarden}
           data-start="true"
           data-testid="menu-garden"
-          aria-label="Birds in your garden — Get to know your feathered friends."
+          aria-label="Garden Birds — Get to know your feathered friends."
           className="parchment-card group relative w-full -rotate-[2deg] rounded-2xl p-2.5 text-left transition-transform duration-200 hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a03b]"
         >
           <div className="flex items-center gap-4 rounded-xl border border-[#b59f75]/80 p-3.5">
@@ -96,7 +96,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
 
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-xl font-bold leading-tight text-[#1e2420]">
-                Birds in your garden
+                Garden Birds
               </h2>
               <p className="mt-0.5 text-sm font-medium text-[#4b524b]">
                 Get to know your feathered friends.
@@ -203,20 +203,20 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           type="button"
           onClick={onSelectIdentifier}
           data-testid="menu-identifier"
-          aria-label="Help me identify this bird — Describe what you saw & narrow it down"
+          aria-label="What is this bird? — Describe what you saw & narrow it down"
           className="group relative mt-1 w-full rotate-[1.2deg] rounded-2xl border-2 border-[#6fae88] bg-gradient-to-br from-[#235d40] via-[#1d5037] to-[#163f2b] p-2.5 text-left shadow-[0_12px_28px_rgba(4,20,14,0.45)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7fd3a5]"
         >
-          <div className="flex items-center gap-4 rounded-xl border border-[#84bf9a]/45 p-3.5">
+          <div className="flex items-center gap-3 rounded-xl border border-[#84bf9a]/45 p-3">
             <span
-              className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-xl border border-[#a5d6b6]/50 bg-[#f1f7f2] text-[#1d5037] shadow-inner"
+              className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-xl border border-[#a5d6b6]/50 bg-[#f1f7f2] text-[#1d5037] shadow-inner"
               aria-hidden="true"
             >
-              <Search className="h-7 w-7" strokeWidth={2.4} />
+              <Search className="h-6 w-6" strokeWidth={2.4} />
             </span>
 
             <div className="min-w-0 flex-1">
-              <h2 className="font-display text-xl font-bold leading-tight text-[#f6faf7]">
-                Help me identify this bird
+              <h2 className="font-display text-[1.15rem] font-bold leading-tight text-[#f6faf7]">
+                What is this bird?
               </h2>
               <p className="mt-0.5 text-sm font-medium text-[#cfe6d6]">
                 Describe what you saw &amp; narrow it down
