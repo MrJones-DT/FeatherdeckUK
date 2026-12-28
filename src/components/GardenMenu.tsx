@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   ArrowLeft,
-  Check,
   ChevronRight,
 } from 'lucide-react';
 import { GARDEN_BIRDS } from '../data/gardenBirds';
@@ -148,45 +147,6 @@ export const GardenMenu: React.FC<GardenMenuProps> = ({
             <ChevronRight className="h-5 w-5 shrink-0 text-[#5a4e39] transition-transform duration-200 group-hover:translate-x-0.5" />
           </div>
         </button>
-      </div>
-
-      {/* Checklist of all 24 garden birds */}
-      <div className="mt-5 pb-4">
-        <h2 className="mb-2.5 font-display text-base font-bold text-[#f6eedb]">
-          24 Garden Birds
-        </h2>
-        <ul className="grid grid-cols-2 gap-2" data-testid="garden-menu-birds">
-          {GARDEN_BIRDS.map((bird, idx) => {
-            const isLearnt = learntIds.includes(bird.id);
-            const tilt = idx % 2 === 0 ? '-rotate-[0.6deg]' : 'rotate-[0.6deg]';
-            return (
-              <li key={bird.id}>
-                <button
-                  type="button"
-                  onClick={() => onStartLearn(bird.id)}
-                  data-learnt={isLearnt ? 'true' : 'false'}
-                  className={`parchment-card parchment-card-sm group flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left transition-transform duration-150 hover:rotate-0 hover:-translate-y-0.5 focus-visible:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9a03b] ${tilt}`}
-                >
-                  <GardenSpriteThumb bird={bird} category="body" className="w-9 aspect-[8/9]" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-display text-xs font-bold leading-tight text-[#1e2420]">
-                      {bird.name}
-                    </p>
-                    <p className="mt-0.5 flex items-center gap-1 text-[10px] font-medium text-[#5a4e39]">
-                      {isLearnt ? (
-                        <span className="inline-flex items-center gap-0.5 text-[#2b7a52]">
-                          <Check className="h-3 w-3" strokeWidth={3} /> Learnt
-                        </span>
-                      ) : (
-                        'Tap to learn'
-                      )}
-                    </p>
-                  </div>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </section>
   );
